@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Portfolio Design System — Matching princeessandoh.netlify.app
+   Portfolio Design System 
    ========================================================================== */
 
 *,
@@ -93,15 +93,12 @@ body {
   pointer-events: none;
   mix-blend-mode: screen;
   filter: blur(2px);
-  background: linear-gradient(
-      108deg,
+  background: linear-gradient(108deg,
       transparent 20%,
       rgba(255, 255, 255, 0.08) 36%,
       rgba(255, 255, 255, 0.46) 50%,
       rgba(255, 255, 255, 0.08) 64%,
-      transparent 80%
-    )
-    0 0 / 190% 100%;
+      transparent 80%) 0 0 / 190% 100%;
   background-position: calc(100% - var(--light-progress)) 50%;
 }
 
@@ -149,6 +146,7 @@ body {
     opacity: 0;
     transform: translate(-6px, 6px) scale(0.6);
   }
+
   to {
     opacity: 1;
     transform: translate(0) scale(1);
@@ -159,6 +157,7 @@ body {
   .loading-signature-text {
     font-size: clamp(60px, 15vw, 88px);
   }
+
   .loading-signature.is-centering-rocket {
     transform: translateX(var(--rocket-shift, 0px));
     transition: opacity 0.35s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -354,6 +353,7 @@ body.glass-active .dock-nav {
     filter: blur(5px);
     transform: translateY(0.6em) rotateX(-75deg);
   }
+
   to {
     opacity: 1;
     filter: blur(0);
@@ -602,11 +602,25 @@ body.glass-active .dock-nav {
   display: block;
 }
 
-.gh-l0 { fill: color-mix(in srgb, var(--text, #000) 7%, transparent); }
-.gh-l1 { fill: color-mix(in srgb, var(--text, #000) 25%, transparent); }
-.gh-l2 { fill: color-mix(in srgb, var(--text, #000) 45%, transparent); }
-.gh-l3 { fill: color-mix(in srgb, var(--text, #000) 70%, transparent); }
-.gh-l4 { fill: var(--text, #000); }
+.gh-l0 {
+  fill: color-mix(in srgb, var(--text, #000) 7%, transparent);
+}
+
+.gh-l1 {
+  fill: color-mix(in srgb, var(--text, #000) 25%, transparent);
+}
+
+.gh-l2 {
+  fill: color-mix(in srgb, var(--text, #000) 45%, transparent);
+}
+
+.gh-l3 {
+  fill: color-mix(in srgb, var(--text, #000) 70%, transparent);
+}
+
+.gh-l4 {
+  fill: var(--text, #000);
+}
 
 .gh-heatmap-caption {
   font-size: 12px;
@@ -630,7 +644,7 @@ body.glass-active .dock-nav {
   align-items: stretch;
 }
 
-.works-section + .works-section {
+.works-section+.works-section {
   margin-top: 56px;
 }
 
@@ -1079,8 +1093,13 @@ body.glass-active .dock-nav {
   transform: translateY(-50%) scale(1.08);
 }
 
-.app-card-arrow--previous { left: 12px; }
-.app-card-arrow--next { right: 12px; }
+.app-card-arrow--previous {
+  left: 12px;
+}
+
+.app-card-arrow--next {
+  right: 12px;
+}
 
 .app-card-case-study-hint {
   position: absolute;
@@ -1380,12 +1399,10 @@ body.glass-active .dock-nav {
 .tilt-card-stroke {
   border-radius: inherit;
   pointer-events: none;
-  background: conic-gradient(
-    from var(--glow-angle),
-    var(--stroke-color) 0deg,
-    color-mix(in srgb, var(--stroke-color) 68%, transparent) 26deg,
-    transparent 58deg 360deg
-  );
+  background: conic-gradient(from var(--glow-angle),
+      var(--stroke-color) 0deg,
+      color-mix(in srgb, var(--stroke-color) 68%, transparent) 26deg,
+      transparent 58deg 360deg);
   opacity: 0.55;
   padding: 1.5px;
   position: absolute;
@@ -1440,8 +1457,15 @@ body.glass-active .dock-nav {
   object-fit: cover;
 }
 
-.id-card-name { font-weight: 700; font-size: 15px; }
-.id-card-role { font-size: 12px; color: rgba(255, 255, 255, 0.65); }
+.id-card-name {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.id-card-role {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+}
 
 .id-card-clock {
   font-family: "JetBrains Mono", monospace;
@@ -1470,8 +1494,15 @@ body.glass-active .dock-nav {
   padding: 12px;
 }
 
-.bi-kpi strong { display: block; font-size: 18px; }
-.bi-kpi span { font-size: 11px; color: var(--text-muted); }
+.bi-kpi strong {
+  display: block;
+  font-size: 18px;
+}
+
+.bi-kpi span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
 
 .bi-chart {
   width: 100%;
@@ -1807,7 +1838,9 @@ body.glass-active .dock-nav {
 }
 
 @keyframes about-blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
 .about-head p {
@@ -1963,8 +1996,13 @@ body.glass-active .dock-nav {
 }
 
 @keyframes about-backdrop-in {
-  0% { opacity: 0; }
-  to { opacity: 1; }
+  0% {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes about-backdrop-out {
@@ -1972,6 +2010,7 @@ body.glass-active .dock-nav {
     backdrop-filter: blur(10px);
     background: rgba(255, 255, 255, 0.72);
   }
+
   to {
     backdrop-filter: blur(0px);
     background: rgba(255, 255, 255, 0);
@@ -2034,6 +2073,7 @@ body.glass-active .dock-nav {
     opacity: 0.6;
     transform: translateY(46vh) scale(0.4) rotate(4deg);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1) rotate(0deg);
@@ -2361,9 +2401,20 @@ body.glass-active .dock-nav {
 }
 
 @keyframes toolkit-pulse {
-  0% { stroke-dashoffset: 0; opacity: 0; }
-  12%, 88% { opacity: 1; }
-  to { stroke-dashoffset: -100px; opacity: 0; }
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+
+  12%,
+  88% {
+    opacity: 1;
+  }
+
+  to {
+    stroke-dashoffset: -100px;
+    opacity: 0;
+  }
 }
 
 .toolkit-arrow {
@@ -2687,8 +2738,13 @@ body.glass-active .dock-nav {
 }
 
 @keyframes project-overlay-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .project-overlay-dots {
@@ -2826,11 +2882,28 @@ body.glass-active .dock-nav {
   flex-shrink: 0;
 }
 
-.project-overlay-panel-name { font-size: 18px; font-weight: 800; }
-.project-overlay-panel-tag { font-size: 12.5px; color: var(--text-muted); }
-.project-overlay-panel-desc { font-size: 14px; color: var(--text-muted); line-height: 1.45; }
+.project-overlay-panel-name {
+  font-size: 18px;
+  font-weight: 800;
+}
 
-.project-overlay-features-title { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+.project-overlay-panel-tag {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.project-overlay-panel-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.project-overlay-features-title {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
 .project-overlay-features ul {
   list-style: none;
   display: flex;
@@ -2838,13 +2911,19 @@ body.glass-active .dock-nav {
   gap: 8px;
   margin-bottom: 16px;
 }
+
 .project-overlay-features li {
   font-size: 13.5px;
   color: var(--text-muted);
   display: flex;
   gap: 8px;
 }
-.project-overlay-features li::before { content: "•"; color: #000000; font-weight: 700; }
+
+.project-overlay-features li::before {
+  content: "•";
+  color: #000000;
+  font-weight: 700;
+}
 
 .overlay-tech-list {
   display: flex;
@@ -2922,8 +3001,13 @@ body.glass-active .dock-nav {
   box-shadow: 0 4px 14px rgba(20, 20, 30, 0.14);
 }
 
-.project-overlay-arrow--previous { left: -72px; }
-.project-overlay-arrow--next { right: -72px; }
+.project-overlay-arrow--previous {
+  left: -72px;
+}
+
+.project-overlay-arrow--next {
+  right: -72px;
+}
 
 .project-overlay-indicators {
   position: fixed;
@@ -2958,6 +3042,7 @@ body.glass-active .dock-nav {
   .home-shell {
     --sidebar-w: 300px;
   }
+
   .profile-sidebar {
     padding: 40px 28px 32px;
   }
@@ -2967,6 +3052,7 @@ body.glass-active .dock-nav {
   .home-shell {
     --sidebar-w: 0px;
   }
+
   .profile-sidebar {
     position: static;
     width: auto;
@@ -2975,24 +3061,30 @@ body.glass-active .dock-nav {
     gap: 24px;
     overflow: visible;
   }
+
   .home-shell .fluid-bg {
     display: none;
   }
+
   body {
     background: #ffffff;
   }
+
   .profile-more {
     display: grid;
     grid-template-rows: 0fr;
     transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
+
   .profile-more-inner {
     min-height: 0;
     overflow: hidden;
   }
+
   .profile-more.is-open {
     grid-template-rows: 1fr;
   }
+
   .profile-more-toggle {
     display: inline-block;
     font: inherit;
@@ -3005,12 +3097,15 @@ body.glass-active .dock-nav {
     font-weight: 500;
     cursor: pointer;
   }
+
   .gh-heatmap {
     max-width: 420px;
   }
+
   .snaps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .project-overlay {
     display: none;
   }
@@ -3020,27 +3115,33 @@ body.glass-active .dock-nav {
   .profile-page {
     padding: 28px 0 110px;
   }
+
   .profile-sidebar {
     margin: -28px 0 24px;
   }
+
   .works-title {
     padding: 0 12px;
     font-size: 20px;
   }
+
   .project-grid {
     width: auto;
     padding: 0;
   }
+
   .project-grid--mobile {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 22px;
   }
+
   .project-grid--mobile .project-card {
     aspect-ratio: 7 / 12;
     width: calc(100% - 24px);
     height: auto;
   }
+
   .project-grid--web .project-card {
     aspect-ratio: 5 / 4;
     border-radius: 14px;
@@ -3048,17 +3149,21 @@ body.glass-active .dock-nav {
     height: auto;
     margin-inline: auto;
   }
+
   .tab-section {
     padding: 0 12px;
   }
+
   .tab-section--components .components-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
   }
+
   .tab-section--components .components-card {
     aspect-ratio: 7 / 12;
     height: auto;
   }
+
   .snaps-grid {
     grid-template-columns: 1fr;
   }
@@ -3069,19 +3174,24 @@ body.glass-active .dock-nav {
     gap: 2px;
     bottom: 12px;
   }
+
   .dock-nav-tab {
     padding: 0 11px;
     font-size: 13px;
   }
+
   .dock-nav-tab:not(.is-active) .dock-nav-tab-label {
     display: none;
   }
+
   .dock-nav-tab-icon {
     font-size: 19px;
   }
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (hover: none),
+(pointer: coarse) {
+
   .tilt-card-shine,
   .tilt-card-stroke,
   .email-card {
@@ -3090,6 +3200,7 @@ body.glass-active .dock-nav {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
