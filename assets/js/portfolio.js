@@ -142,100 +142,182 @@ const SNAPS = [
 const ABOUT_ORDER = ['overview', 'work', 'journey', 'academics', 'tools'];
 
 const TOOLKIT_ITEMS = [
-  {
-    name: 'React',
-    bg: '#20232A',
-    pos: [1, 2],
-    svg: '<svg viewBox="0 0 24 24" fill="#61DAFB"><circle cx="12" cy="12" r="2.15"/><ellipse cx="12" cy="12" rx="10" ry="3.85" fill="none" stroke="#61DAFB" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="10" ry="3.85" fill="none" stroke="#61DAFB" stroke-width="1.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.85" fill="none" stroke="#61DAFB" stroke-width="1.5" transform="rotate(120 12 12)"/></svg>'
-  },
-  {
-    name: 'Python',
-    bg: '#ffffff',
-    pos: [1, 0],
-    svg: '<svg viewBox="0 0 24 24"><path fill="#3776AB" d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.815v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.402 3.35-3.402h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.914 0Zm-3.208 1.85a1.046 1.046 0 1 1 0 2.092 1.046 1.046 0 0 1 0-2.092Z"/><path fill="#FFD43B" d="M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.815v-.826h8.122S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.402-3.35 3.402H9.451s-3.24-.052-3.24 3.148v5.31S5.72 24 12.086 24Zm3.208-1.85a1.046 1.046 0 1 1 0-2.092 1.046 1.046 0 0 1 0 2.092Z"/></svg>'
-  },
-  {
-    name: 'PHP',
-    bg: '#777BB4',
-    pos: [2, 1],
-    svg: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="6.2" fill="#4F5B93" stroke="#fff" stroke-width="1.1"/><path fill="#fff" d="M5.1 14.9 6.2 9.2h2.5c1.1 0 1.7.6 1.7 1.5 0 1.2-.9 2-2.2 2H6.9l-.4 2.2H5.1Zm2-3.3h.8c.6 0 1-.3 1-.9 0-.4-.3-.6-.8-.6h-.7l-.3 1.5Zm3.3 1.1.9-5h1.4l-.3 1.5h1c1 0 1.6.5 1.6 1.3 0 .2 0 .5-.1.7l-.4 1.5h-1.4l.4-1.4v-.4c0-.4-.2-.6-.7-.6h-.7l-.6 2.4h-1.1Zm4.8 2.2 1.1-5.7h2.5c1.1 0 1.7.6 1.7 1.5 0 1.2-.9 2-2.2 2H17l-.4 2.2h-1.4Zm2-3.3h.8c.6 0 1-.3 1-.9 0-.4-.3-.6-.8-.6h-.7l-.3 1.5Z"/></svg>'
-  },
+  // Row 0: Languages & Frontend
   {
     name: 'JavaScript',
     bg: '#F7DF1E',
-    pos: [0, 1],
+    pos: [0, 0],
     svg: '<svg viewBox="0 0 24 24"><path fill="#111" d="M13.62 18.88c.46.75 1.05 1.3 2.1 1.3.88 0 1.44-.44 1.44-1.05 0-.73-.58-.99-1.55-1.41l-.53-.23c-1.54-.66-2.56-1.48-2.56-3.22 0-1.6 1.22-2.82 3.12-2.82 1.36 0 2.33.47 3.04 1.7l-1.66 1.07c-.37-.66-.76-.92-1.38-.92-.63 0-1.03.4-1.03.92 0 .64.4.9 1.32 1.3l.53.23c1.81.77 2.83 1.56 2.83 3.34 0 1.91-1.5 2.96-3.52 2.96-1.97 0-3.24-.94-3.87-2.17l1.72-1Zm-7.39.17c.33.59.64 1.09 1.37 1.09.7 0 1.14-.27 1.14-1.34v-7.24h2.13v7.27c0 2.2-1.29 3.2-3.17 3.2-1.7 0-2.69-.88-3.19-1.94l1.72-1.04Z"/></svg>'
   },
   {
+    name: 'TypeScript',
+    bg: '#3178C6',
+    pos: [1, 0],
+    svg: '<svg viewBox="0 0 24 24"><path fill="#fff" d="M10.7 13.4H8.4V20H6.3v-6.6H4v-1.7h6.7v1.7Zm7.1 4.4c0 1.5-1.1 2.4-2.9 2.4-1.1 0-2.1-.3-2.8-.8v-1.9c.7.6 1.7 1 2.6 1 .7 0 1.1-.3 1.1-.7 0-.5-.4-.7-1.4-1.1-1.4-.6-2.3-1.3-2.3-2.7 0-1.4 1.1-2.4 2.8-2.4 1 0 1.9.2 2.5.6l-.6 1.7c-.6-.3-1.2-.5-1.8-.5-.7 0-1 .3-1 .7 0 .5.4.7 1.3 1.1 1.6.6 2.5 1.3 2.5 2.6Z"/></svg>'
+  },
+  {
+    name: 'React',
+    bg: '#20232A',
+    pos: [2, 0],
+    svg: '<svg viewBox="0 0 24 24" fill="#61DAFB"><circle cx="12" cy="12" r="2.15"/><ellipse cx="12" cy="12" rx="10" ry="3.85" fill="none" stroke="#61DAFB" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="10" ry="3.85" fill="none" stroke="#61DAFB" stroke-width="1.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.85" fill="none" stroke="#61DAFB" stroke-width="1.5" transform="rotate(120 12 12)"/></svg>'
+  },
+  {
+    name: 'HTML5',
+    bg: '#E34F26',
+    pos: [3, 0],
+    svg: '<svg viewBox="0 0 24 24"><path fill="#fff" d="M4.2 3h15.6l-1.4 15.8L12 20.6l-6.4-1.8L4.2 3Zm3.1 3.3.3 3.2h8.7l-.2 2.2H7.8l.2 2.1h6.2l-.3 2.9-1.9.5-1.9-.5-.1-1.4H7.9l.2 3 3.9 1.1 3.9-1.1.5-5.6.2-2.2.3-3.1H7.3Z"/></svg>'
+  },
+  {
+    name: 'CSS3',
+    bg: '#1572B6',
+    pos: [4, 0],
+    svg: '<svg viewBox="0 0 24 24"><path fill="#fff" d="M4.2 3h15.6l-1.4 15.8L12 20.6l-6.4-1.8L4.2 3Zm3.1 3.3.2 2.1h7.1l-.2 2.1H7.7l.2 2.1h6.3l-.3 3.1-1.9.5-1.9-.5-.1-1.4H7.9l.2 3 3.9 1.1 3.9-1.1.7-7.7.3-3.2H7.3Z"/></svg>'
+  },
+  // Row 1
+  {
     name: 'Tailwind',
-    bg: '#0F172A',
-    pos: [0, 0],
+    bg: '#1E293B',
+    pos: [0, 1],
     svg: '<svg viewBox="0 0 24 24" fill="#38BDF8"><path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.12 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.15 14.47 6 12 6ZM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.12 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 13.15 9.47 12 7 12Z"/></svg>'
   },
   {
-    name: 'PostgreSQL',
-    bg: '#336791',
+    name: 'Bootstrap',
+    bg: '#7952B3',
     pos: [1, 1],
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.2 6.8c-.8-2.4-2.8-3.8-5.2-3.8-3.4 0-6 2.5-6 6 0 2.5 1.1 4.4 2.5 5.4v3.4c0 1.1.8 1.9 1.8 1.9s1.7-.7 1.7-1.7v-2.6c.5.1 1 .1 1.5.1 2.8 0 5.1-2.2 5.1-5.2 0-1.3-.5-2.6-1.4-3.5Z"/><path d="M14.2 15.2c1.2 1.2 2.9 1.7 4.4.8.7-.4 1.1-1.1 1-1.8"/><circle cx="10.2" cy="8.7" r=".9" fill="#fff" stroke="none"/><path d="M6.2 7.4C4.7 8 3.8 9.4 4 11.2c.2 1.6 1.3 2.6 2.5 2.7"/></svg>'
+    svg: '<svg viewBox="0 0 24 24"><path fill="#fff" d="M7 5.5h5.8c2.2 0 3.7 1.1 3.7 2.9 0 1.3-.8 2.3-2 2.7 1.6.3 2.6 1.5 2.6 3.1 0 2-1.6 3.3-4.2 3.3H7v-12Zm2.3 4.8h3.1c1.1 0 1.8-.5 1.8-1.4s-.7-1.4-1.8-1.4H9.3v2.8Zm0 5.1h3.4c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6H9.3v3.2Z"/></svg>'
   },
   {
-    name: 'Neo4j',
-    bg: '#0A2540',
-    pos: [2, 0],
-    svg: '<svg viewBox="0 0 24 24"><path stroke="#8BB8E8" stroke-width="1.7" d="M7 13.5 15.5 7M7.5 14l9 4M15.8 7.5 17 17.5"/><circle cx="6.5" cy="14" r="3.4" fill="#52B788"/><circle cx="16" cy="6.8" r="2.8" fill="#FFD166"/><circle cx="17.2" cy="18" r="2.6" fill="#EF476F"/><circle cx="11.8" cy="10.5" r="1.5" fill="#fff"/></svg>'
+    name: 'Python',
+    bg: '#1E293B',
+    pos: [2, 1],
+    svg: '<svg viewBox="0 0 24 24"><path fill="#3776AB" d="M11.914 1C6.2 1 6.5 3.5 6.5 3.5v2.6h5.5v.8H4.3S1 6.5 1 12.2s3 5.5 3 5.5h1.9v-2.7s-.1-3.2 3.1-3.2h5.4s3 .1 3-2.9V4S17.8 1 11.914 1Zm-3 1.7a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/><path fill="#FFD43B" d="M12.086 23c5.7 0 5.4-2.5 5.4-2.5v-2.6h-5.5v-.8h7.7s3.3.4 3.3-5.3-3-5.5-3-5.5h-1.9v2.7s.1 3.2-3.1 3.2H9.6s-3-.1-3 2.9V20S6.2 23 12.086 23Zm3-1.7a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>'
+  },
+  {
+    name: 'Node.js',
+    bg: '#1E293B',
+    pos: [3, 1],
+    svg: '<svg viewBox="0 0 24 24"><path fill="none" stroke="#5FA04E" stroke-width="1.8" d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3L12 2.5Z"/><text x="12" y="14.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="7.5" fill="#5FA04E">JS</text></svg>'
+  },
+  {
+    name: 'PHP',
+    bg: '#1E293B',
+    pos: [4, 1],
+    svg: '<svg viewBox="0 0 24 24"><path fill="#fff" d="M3.6 15.2 4.8 9h2.7c1.2 0 1.9.7 1.9 1.7 0 1.3-1 2.2-2.4 2.2H5.6l-.4 2.3H3.6Zm2.2-3.6h.9c.7 0 1.1-.3 1.1-1 0-.4-.3-.7-.9-.7H6.2l-.4 1.7Zm3.7 1.3L10.5 7.4h1.5l-.3 1.6h1.1c1.1 0 1.7.5 1.7 1.4 0 .2 0 .5-.1.8l-.4 1.7h-1.5l.4-1.6v-.4c0-.5-.2-.7-.8-.7h-.8l-.6 2.7H9.5Zm5.2 2.3 1.2-6.2h2.7c1.2 0 1.9.7 1.9 1.7 0 1.3-1 2.2-2.4 2.2h-1.4l-.4 2.3h-1.6Zm2.2-3.6h.9c.7 0 1.1-.3 1.1-1 0-.4-.3-.7-.9-.7h-.7l-.4 1.7Z"/></svg>'
+  },
+  // Row 2
+  {
+    name: 'Express',
+    bg: '#1E293B',
+    pos: [0, 2],
+    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M4.5 13.5h6.5c0-2.8-1.4-4.5-3.3-4.5-2 0-3.4 1.7-3.4 4.2 0 2.6 1.4 4.3 3.5 4.3 1.4 0 2.4-.6 3-1.5"/><path d="M13.5 9.2 19.5 17.5M19.5 9.2l-6 8.3"/></svg>'
+  },
+  {
+    name: 'MySQL',
+    bg: '#1E293B',
+    pos: [1, 2],
+    svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M19.5 16.5c-1.8-.4-2.8-1.4-3.6-2.9-.9-1.8-1.8-3.9-4.1-5.2-1.8-1-4-.8-5.7.4-.9.7-1.5 1.7-1.6 2.9 0 0 .9-.7 1.9-.6 1.1.1 1.9.9 2.4 1.9.7 1.3 1.4 2.7 2.8 3.6 1.4.9 3.1 1.2 4.7.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M11.8 8.4c.7-1.3 1.8-2.2 3.2-2.4-.5 1-.7 1.9-.5 2.9" stroke="#F29111" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.4" cy="10.4" r=".9" fill="#F29111"/></svg>'
   },
   {
     name: 'MongoDB',
-    bg: '#001E2B',
-    pos: [0, 2],
+    bg: '#003D29',
+    pos: [2, 2],
     svg: '<svg viewBox="0 0 24 24"><path fill="#00ED64" d="M12 2.2S7.4 6.6 7.4 12.6c0 4.2 2.8 7 4.3 8.1l.3 1.5h.6l.3-1.5c1.5-1.1 4.3-3.9 4.3-8.1C17.2 6.6 12 2.2 12 2.2Z"/><path fill="#00684A" d="M12 2.2v18.5l.6.1.3-1.5c1.5-1.1 4.3-3.9 4.3-8.1C17.2 6.6 12 2.2 12 2.2Z"/></svg>'
+  },
+  {
+    name: 'PostgreSQL',
+    bg: '#1E293B',
+    pos: [3, 2],
+    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="#8AB4F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.2 6.8c-.8-2.4-2.8-3.8-5.2-3.8-3.4 0-6 2.5-6 6 0 2.5 1.1 4.4 2.5 5.4v3.4c0 1.1.8 1.9 1.8 1.9s1.7-.7 1.7-1.7v-2.6c.5.1 1 .1 1.5.1 2.8 0 5.1-2.2 5.1-5.2 0-1.3-.5-2.6-1.4-3.5Z"/><path d="M14.2 15.2c1.2 1.2 2.9 1.7 4.4.8.7-.4 1.1-1.1 1-1.8"/><circle cx="10.2" cy="8.7" r=".9" fill="#8AB4F8" stroke="none"/><path d="M6.2 7.4C4.7 8 3.8 9.4 4 11.2c.2 1.6 1.3 2.6 2.5 2.7"/></svg>'
+  },
+  {
+    name: 'Supabase',
+    bg: '#1E293B',
+    pos: [4, 2],
+    svg: '<svg viewBox="0 0 24 24"><path fill="#3ECF8E" d="M13.5 21.1c-.6.7-1.8.3-1.8-.6v-7.2h7.6c1.2 0 1.9 1.4 1.1 2.3l-6.9 5.5Z"/><path fill="#249361" d="M10.5 2.9c.6-.7 1.8-.3 1.8.6v7.2H4.7c-1.2 0-1.9-1.4-1.1-2.3l6.9-5.5Z"/></svg>'
+  },
+  // Row 3
+  {
+    name: 'Excel',
+    bg: '#217346',
+    pos: [0, 3],
+    svg: '<svg viewBox="0 0 24 24"><rect x="9" y="4" width="11" height="16" rx="1.5" fill="#185C37"/><rect x="3" y="6.5" width="10" height="11" rx="1.5" fill="#33C481"/><path stroke="#fff" stroke-width="1.8" stroke-linecap="round" d="m6 9.5 4 5m0-5-4 5"/></svg>'
   },
   {
     name: 'Power BI',
     bg: '#18181B',
-    pos: [2, 2],
+    pos: [1, 3],
     svg: '<svg viewBox="0 0 24 24"><rect x="13" y="3" width="6.2" height="18" rx="1.5" fill="#E6AD10"/><rect x="8.8" y="7.2" width="6.2" height="13.8" rx="1.5" fill="#F2C811"/><rect x="4.8" y="11.4" width="6.2" height="9.6" rx="1.5" fill="#F9E589"/></svg>'
   },
   {
-    name: 'MySQL',
-    bg: '#00758F',
-    pos: [0, 3],
-    svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M19.5 16.5c-1.8-.4-2.8-1.4-3.6-2.9-.9-1.8-1.8-3.9-4.1-5.2-1.8-1-4-.8-5.7.4-.9.7-1.5 1.7-1.6 2.9 0 0 .9-.7 1.9-.6 1.1.1 1.9.9 2.4 1.9.7 1.3 1.4 2.7 2.8 3.6 1.4.9 3.1 1.2 4.7.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M11.8 8.4c.7-1.3 1.8-2.2 3.2-2.4-.5 1-.7 1.9-.5 2.9" stroke="#F29111" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.4" cy="10.4" r=".9" fill="#F29111"/></svg>'
+    name: 'Git',
+    bg: '#F05032',
+    pos: [2, 3],
+    svg: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M21.6 11.2 12.8 2.4a1.2 1.2 0 0 0-1.7 0L9.2 4.3l2.3 2.3a1.4 1.4 0 0 1 1.8 1.8l2.2 2.2a1.4 1.4 0 1 1-.8.8l-2-2v5.3a1.4 1.4 0 1 1-1.2 0V9.3a1.4 1.4 0 0 1-.8-1.8L8.4 5.2l-6 6a1.2 1.2 0 0 0 0 1.7l8.8 8.8a1.2 1.2 0 0 0 1.7 0l8.7-8.7a1.2 1.2 0 0 0 0-1.8Z"/></svg>'
   },
   {
     name: 'GitHub',
     bg: '#181717',
-    pos: [1, 3],
+    pos: [3, 3],
     svg: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>'
   },
   {
+    name: 'VS Code',
+    bg: '#1E293B',
+    pos: [4, 3],
+    svg: '<svg viewBox="0 0 24 24"><path fill="#007ACC" d="M17.5 2.5 9.2 10.2 5.3 7.2 3.5 8.2v7.6l1.8 1 3.9-3 8.3 7.7 3-1.5V4l-3-1.5Zm0 4.3v10.4L11.8 12l5.7-5.2Z"/></svg>'
+  },
+  // Row 4
+  {
+    name: 'Figma',
+    bg: '#1E293B',
+    pos: [0, 4],
+    svg: '<svg viewBox="0 0 24 24"><path fill="#F24E1E" d="M8.5 3h3.5v6H8.5a3 3 0 1 1 0-6Z"/><path fill="#FF7262" d="M12 3h3.5a3 3 0 1 1 0 6H12V3Z"/><path fill="#A259FF" d="M8.5 9H12v6H8.5a3 3 0 1 1 0-6Z"/><path fill="#1ABCFE" d="M12 12a3 3 0 1 1 6 0 3 3 0 0 1-6 0Z"/><path fill="#0ACF83" d="M8.5 15H12v3a3 3 0 1 1-3.5-3Z"/></svg>'
+  },
+  {
+    name: 'Postman',
+    bg: '#FF6C37',
+    pos: [1, 4],
+    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><path d="m10.5 13.5 5-5M15.5 8.5l-1 4-4-3 5-1Z" fill="#fff"/></svg>'
+  },
+  {
     name: 'Vercel',
-    bg: '#000000',
-    pos: [2, 3],
-    svg: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 4 21 19.5H3L12 4Z"/></svg>'
+    bg: '#1E293B',
+    pos: [2, 4],
+    svg: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 4.5 20.5 19h-17L12 4.5Z"/></svg>'
+  },
+  {
+    name: 'Netlify',
+    bg: '#1E293B',
+    pos: [3, 4],
+    svg: '<svg viewBox="0 0 24 24"><path fill="#00C7B7" d="M12 2.5 21.5 12 12 21.5 2.5 12 12 2.5Z"/><path stroke="#1E293B" stroke-width="1.4" d="M6.5 12h11M12 6.5v11"/></svg>'
+  },
+  {
+    name: 'Cloudflare',
+    bg: '#1E293B',
+    pos: [4, 4],
+    svg: '<svg viewBox="0 0 24 24"><path fill="#F38020" d="M17.6 16.5H6.4a3.2 3.2 0 0 1-.4-6.4 4.8 4.8 0 0 1 9.2-1.2 3.6 3.6 0 0 1 2.4 7.6Z"/></svg>'
   }
 ];
 
 const TOOLKIT_EDGES = [
-  { from: 'Tailwind', to: 'JavaScript', label: 'style' },
-  { from: 'JavaScript', to: 'React', label: 'ui' },
-  { from: 'React', to: 'Python', label: 'api' },
-  { from: 'Python', to: 'Neo4j', label: 'graph' },
-  { from: 'Python', to: 'PostgreSQL', label: 'sql' },
-  { from: 'PostgreSQL', to: 'Power BI', label: 'bi' },
-  { from: 'PHP', to: 'MySQL', label: 'crud' },
-  { from: 'MongoDB', to: 'GitHub', label: 'commit' },
-  { from: 'Power BI', to: 'GitHub', label: 'commit' },
+  { from: 'Figma', to: 'Tailwind', label: 'design' },
+  { from: 'Tailwind', to: 'React', label: 'ui' },
+  { from: 'TypeScript', to: 'React', label: 'types' },
+  { from: 'React', to: 'Node.js', label: 'api' },
+  { from: 'Node.js', to: 'Express', label: 'server' },
+  { from: 'Express', to: 'PostgreSQL', label: 'sql' },
+  { from: 'Python', to: 'Power BI', label: 'data' },
+  { from: 'Git', to: 'GitHub', label: 'push' },
   { from: 'GitHub', to: 'Vercel', label: 'deploy' }
 ];
 
 const TOOLKIT_STORY = [
-  { text: 'It starts with clean UI design in Tailwind & JavaScript.', tools: ['Tailwind', 'JavaScript'] },
-  { text: 'Interfaces come alive in React.', tools: ['React'] },
-  { text: 'Backend logic runs in Python & PHP.', tools: ['Python', 'PHP'] },
-  { text: 'Knowledge & records live in Neo4j, PostgreSQL, MySQL & MongoDB.', tools: ['Neo4j', 'PostgreSQL', 'MySQL', 'MongoDB'] },
-  { text: 'Insights surface in Power BI dashboards.', tools: ['Power BI'] },
-  { text: 'I push to GitHub, and Vercel ships it.', tools: ['GitHub', 'Vercel'] }
+  { text: 'It starts with UI/UX wireframes in Figma & VS Code.', tools: ['Figma', 'VS Code'] },
+  { text: 'Layouts take shape with HTML5, CSS3, Tailwind & Bootstrap.', tools: ['HTML5', 'CSS3', 'Tailwind', 'Bootstrap'] },
+  { text: 'Interactive screens run on JavaScript, TypeScript & React.', tools: ['JavaScript', 'TypeScript', 'React'] },
+  { text: 'Backends & APIs power through Node.js, Express, PHP & Python.', tools: ['Node.js', 'Express', 'PHP', 'Python', 'Postman'] },
+  { text: 'Data lives in PostgreSQL, MySQL, MongoDB & Supabase, analyzed in Excel & Power BI.', tools: ['PostgreSQL', 'MySQL', 'MongoDB', 'Supabase', 'Excel', 'Power BI'] },
+  { text: 'Versioned with Git & GitHub, shipped via Vercel, Netlify & Cloudflare.', tools: ['Git', 'GitHub', 'Vercel', 'Netlify', 'Cloudflare'] }
 ];
 
 const ABOUT_TABS = {
@@ -328,38 +410,16 @@ const ABOUT_TABS = {
   },
   academics: {
     kicker: '04 · Academics',
-    title: 'Academics & Education',
-    preview: 'BSc Information Systems & Technology at UMaT (2023 – 2026), Tarkwa, Ghana.',
+    title: 'Academics',
+    preview: 'University of Mines and Technology — BSc. Information Systems and Technology.',
     html: `
       <div class="paper-sheet">
-        <div>
-          <h2 class="paper-sheet-title paper-sheet-title--center">Academics</h2>
-          <div class="paper-edu-list">
-            <div class="paper-edu-item">
-              <div class="paper-edu-head">
-                <strong>BSc, Information Systems &amp; Technology</strong>
-                <span class="paper-edu-period">2023 – 2026</span>
-              </div>
-              <div class="paper-edu-org">University of Mines and Technology (UMaT) · Tarkwa, Ghana</div>
-              <p class="paper-edu-desc">Focus on software engineering, relational &amp; graph databases, enterprise systems, and data analytics.</p>
-            </div>
-            <div class="paper-edu-item">
-              <div class="paper-edu-head">
-                <strong>Student Academic Performance BI</strong>
-                <span class="paper-edu-period">Analytics</span>
-              </div>
-              <div class="paper-edu-org">Power BI &amp; Microsoft Excel</div>
-              <p class="paper-edu-desc">Cohort performance analysis, subject correlation matrices, and early-warning intervention dashboards.</p>
-            </div>
-            <div class="paper-edu-item">
-              <div class="paper-edu-head">
-                <strong>Ecowave Awareness Portal</strong>
-                <span class="paper-edu-period">Capstone</span>
-              </div>
-              <div class="paper-edu-org">Pentecost University · PHP &amp; MySQL</div>
-              <p class="paper-edu-desc">Environmental sustainability web platform using video storytelling to combat plastic pollution.</p>
-            </div>
-          </div>
+        <h2 class="paper-sheet-title paper-sheet-title--center">Academics</h2>
+        <div class="paper-academics-center">
+          <img class="paper-umat-logo" src="assets/images/umat-logo.jpg" alt="University of Mines and Technology logo" />
+          <div class="paper-umat-title">University of Mines and Technology (UMaT)</div>
+          <div class="paper-umat-degree">BSc. Information Systems and Technology</div>
+          <div class="paper-umat-meta">2023 – 2026 · Tarkwa, Ghana</div>
         </div>
       </div>
     `
@@ -1542,19 +1602,20 @@ function initAboutView() {
     const layoutTargets = () => {
       const b = bounds();
       if (mode === 'tidy') {
-        const colW = Math.min((bw - 12) / 4, tileSize * 1.72);
-        const rowH = Math.min((b.b + tileSize - b.t) / 3, tileSize * 1.95);
-        const startY = b.t + (b.b + tileSize - b.t - rowH * 3) / 2;
+        const colW = Math.min((bw - 12) / 5, tileSize * 1.75);
+        const rowH = Math.min((b.b + tileSize - b.t) / 5, tileSize * 1.58);
+        const startY = b.t + (b.b + tileSize - b.t - rowH * 5) / 2;
         states.forEach((s, i) => {
-          s.hx = bw / 2 + ((i % 4) - 1.5) * colW - tileSize / 2;
-          s.hy = startY + rowH * (Math.floor(i / 4) + 0.5) - tileSize / 2 - 8;
+          s.hx = bw / 2 + ((i % 5) - 2) * colW - tileSize / 2;
+          s.hy = startY + rowH * (Math.floor(i / 5) + 0.5) - tileSize / 2 - 4;
         });
       } else {
-        const topY = 54 * Math.max(scale, 0.62);
-        const rowH = (bh - topY - 104 * Math.max(scale, 0.8)) / 4;
+        const topY = 48 * Math.max(scale, 0.62);
+        const rowH = (bh - topY - 102 * Math.max(scale, 0.8)) / 5;
+        const colW = Math.min((bw - 24) / 5, tileSize * 1.85);
         TOOLKIT_ITEMS.forEach((item, i) => {
           const [col, row] = item.pos;
-          states[i].hx = bw / 2 + (col - 1) * bw * 0.32 - tileSize / 2;
+          states[i].hx = bw / 2 + (col - 2) * colW - tileSize / 2;
           states[i].hy = topY + rowH * row;
         });
       }

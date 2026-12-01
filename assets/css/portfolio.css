@@ -2191,6 +2191,47 @@ body.glass-active .dock-nav {
   margin-bottom: 0 !important;
 }
 
+.paper-academics-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 12px 10px;
+}
+
+.paper-umat-logo {
+  width: clamp(92px, 26cqw, 140px);
+  height: clamp(92px, 26cqw, 140px);
+  object-fit: contain;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+}
+
+.paper-umat-title {
+  font-size: clamp(16px, 3.8cqw, 21px);
+  font-weight: 700;
+  color: #111114;
+  line-height: 1.25;
+}
+
+.paper-umat-degree {
+  font-size: clamp(13.5px, 3cqw, 16px);
+  font-weight: 600;
+  color: #111114;
+}
+
+.paper-umat-meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.55);
+}
+
 .about-social-row {
   display: flex;
   flex-wrap: wrap;
@@ -2262,7 +2303,7 @@ body.glass-active .dock-nav {
 }
 
 .toolkit-tile {
-  --tile: 10.8cqw;
+  --tile: 8.4cqw;
   width: var(--tile);
   height: var(--tile);
   position: absolute;
