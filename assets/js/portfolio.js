@@ -144,63 +144,63 @@ const ABOUT_ORDER = ['overview', 'work', 'journey', 'academics', 'tools'];
 const TOOLKIT_ITEMS = [
   {
     name: 'React',
-    bg: '#0f172a',
+    bg: '#20232A',
     pos: [1, 2],
-    svg: '<svg viewBox="0 0 24 24" fill="#61DAFB"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.6" transform="rotate(120 12 12)"/></svg>'
+    svg: '<svg viewBox="0 0 24 24" fill="#61DAFB"><circle cx="12" cy="12" r="2.15"/><ellipse cx="12" cy="12" rx="10" ry="3.85" fill="none" stroke="#61DAFB" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="10" ry="3.85" fill="none" stroke="#61DAFB" stroke-width="1.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.85" fill="none" stroke="#61DAFB" stroke-width="1.5" transform="rotate(120 12 12)"/></svg>'
   },
   {
     name: 'Python',
     bg: '#ffffff',
     pos: [1, 0],
-    svg: '<svg viewBox="0 0 24 24"><path fill="#3776AB" d="M11.9 0C5.8 0 6.2 2.7 6.2 2.7l.01 2.7h5.8v.8H3.9S0 5.8 0 11.9c0 6.1 3.4 5.9 3.4 5.9h2v-2.9s-.1-3.4 3.4-3.4h5.8s3.2.1 3.2-3.1V2.7S18.3 0 11.9 0Zm-3.1 1.8a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Z"/><path fill="#FFD43B" d="M12.1 24c6.1 0 5.7-2.7 5.7-2.7l-.01-2.7H12v-.8h8.1s3.9.5 3.9-5.7c0-6.1-3.4-5.9-3.4-5.9h-2v2.9s.1 3.4-3.4 3.4H9.4s-3.2-.1-3.2 3.1v5.7S5.7 24 12.1 24Zm3.1-1.8a1.05 1.05 0 1 1 0-2.1 1.05 1.05 0 0 1 0 2.1Z"/></svg>'
+    svg: '<svg viewBox="0 0 24 24"><path fill="#3776AB" d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.815v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.402 3.35-3.402h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.914 0Zm-3.208 1.85a1.046 1.046 0 1 1 0 2.092 1.046 1.046 0 0 1 0-2.092Z"/><path fill="#FFD43B" d="M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.815v-.826h8.122S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.402-3.35 3.402H9.451s-3.24-.052-3.24 3.148v5.31S5.72 24 12.086 24Zm3.208-1.85a1.046 1.046 0 1 1 0-2.092 1.046 1.046 0 0 1 0 2.092Z"/></svg>'
   },
   {
     name: 'PHP',
-    bg: '#4F5B93',
+    bg: '#777BB4',
     pos: [2, 1],
-    svg: '<svg viewBox="0 0 24 24"><text x="12" y="15" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="9.5" fill="#fff">PHP</text></svg>'
+    svg: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="6.2" fill="#4F5B93" stroke="#fff" stroke-width="1.1"/><path fill="#fff" d="M5.1 14.9 6.2 9.2h2.5c1.1 0 1.7.6 1.7 1.5 0 1.2-.9 2-2.2 2H6.9l-.4 2.2H5.1Zm2-3.3h.8c.6 0 1-.3 1-.9 0-.4-.3-.6-.8-.6h-.7l-.3 1.5Zm3.3 1.1.9-5h1.4l-.3 1.5h1c1 0 1.6.5 1.6 1.3 0 .2 0 .5-.1.7l-.4 1.5h-1.4l.4-1.4v-.4c0-.4-.2-.6-.7-.6h-.7l-.6 2.4h-1.1Zm4.8 2.2 1.1-5.7h2.5c1.1 0 1.7.6 1.7 1.5 0 1.2-.9 2-2.2 2H17l-.4 2.2h-1.4Zm2-3.3h.8c.6 0 1-.3 1-.9 0-.4-.3-.6-.8-.6h-.7l-.3 1.5Z"/></svg>'
   },
   {
     name: 'JavaScript',
     bg: '#F7DF1E',
     pos: [0, 1],
-    svg: '<svg viewBox="0 0 24 24"><text x="13" y="19" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="11" fill="#111">JS</text></svg>'
+    svg: '<svg viewBox="0 0 24 24"><path fill="#111" d="M13.62 18.88c.46.75 1.05 1.3 2.1 1.3.88 0 1.44-.44 1.44-1.05 0-.73-.58-.99-1.55-1.41l-.53-.23c-1.54-.66-2.56-1.48-2.56-3.22 0-1.6 1.22-2.82 3.12-2.82 1.36 0 2.33.47 3.04 1.7l-1.66 1.07c-.37-.66-.76-.92-1.38-.92-.63 0-1.03.4-1.03.92 0 .64.4.9 1.32 1.3l.53.23c1.81.77 2.83 1.56 2.83 3.34 0 1.91-1.5 2.96-3.52 2.96-1.97 0-3.24-.94-3.87-2.17l1.72-1Zm-7.39.17c.33.59.64 1.09 1.37 1.09.7 0 1.14-.27 1.14-1.34v-7.24h2.13v7.27c0 2.2-1.29 3.2-3.17 3.2-1.7 0-2.69-.88-3.19-1.94l1.72-1.04Z"/></svg>'
   },
   {
     name: 'Tailwind',
-    bg: '#0f172a',
+    bg: '#0F172A',
     pos: [0, 0],
-    svg: '<svg viewBox="0 0 24 24" fill="#38BDF8"><path d="M12 6c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.7 1.9 1.4 1 1 2.1 2.1 4.6 2.1 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.7-1.9-1.4C15.6 7.1 14.5 6 12 6ZM7 12c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.7 1.9 1.4 1 1 2.1 2.1 4.6 2.1 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.7-1.9-1.4-1-1-2.1-2.1-4.6-2.1Z"/></svg>'
+    svg: '<svg viewBox="0 0 24 24" fill="#38BDF8"><path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.12 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.15 14.47 6 12 6ZM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.12 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 13.15 9.47 12 7 12Z"/></svg>'
   },
   {
     name: 'PostgreSQL',
     bg: '#336791',
     pos: [1, 1],
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg>'
+    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.2 6.8c-.8-2.4-2.8-3.8-5.2-3.8-3.4 0-6 2.5-6 6 0 2.5 1.1 4.4 2.5 5.4v3.4c0 1.1.8 1.9 1.8 1.9s1.7-.7 1.7-1.7v-2.6c.5.1 1 .1 1.5.1 2.8 0 5.1-2.2 5.1-5.2 0-1.3-.5-2.6-1.4-3.5Z"/><path d="M14.2 15.2c1.2 1.2 2.9 1.7 4.4.8.7-.4 1.1-1.1 1-1.8"/><circle cx="10.2" cy="8.7" r=".9" fill="#fff" stroke="none"/><path d="M6.2 7.4C4.7 8 3.8 9.4 4 11.2c.2 1.6 1.3 2.6 2.5 2.7"/></svg>'
   },
   {
     name: 'Neo4j',
-    bg: '#018BFF',
+    bg: '#0A2540',
     pos: [2, 0],
-    svg: '<svg viewBox="0 0 24 24" fill="#fff"><circle cx="6.5" cy="12" r="2.8"/><circle cx="17" cy="6.5" r="2.5"/><circle cx="17" cy="17.5" r="2.5"/><path d="M9 10.7 14.6 7.7M9 13.3l5.6 3" stroke="#fff" stroke-width="1.8"/></svg>'
+    svg: '<svg viewBox="0 0 24 24"><path stroke="#8BB8E8" stroke-width="1.7" d="M7 13.5 15.5 7M7.5 14l9 4M15.8 7.5 17 17.5"/><circle cx="6.5" cy="14" r="3.4" fill="#52B788"/><circle cx="16" cy="6.8" r="2.8" fill="#FFD166"/><circle cx="17.2" cy="18" r="2.6" fill="#EF476F"/><circle cx="11.8" cy="10.5" r="1.5" fill="#fff"/></svg>'
   },
   {
     name: 'MongoDB',
     bg: '#001E2B',
     pos: [0, 2],
-    svg: '<svg viewBox="0 0 24 24" fill="#00ED64"><path d="M12 2s-4.5 5-4.5 11.2c0 4.4 3.5 7.5 4.5 8.8 1-1.3 4.5-4.4 4.5-8.8C16.5 7 12 2 12 2Z"/></svg>'
+    svg: '<svg viewBox="0 0 24 24"><path fill="#00ED64" d="M12 2.2S7.4 6.6 7.4 12.6c0 4.2 2.8 7 4.3 8.1l.3 1.5h.6l.3-1.5c1.5-1.1 4.3-3.9 4.3-8.1C17.2 6.6 12 2.2 12 2.2Z"/><path fill="#00684A" d="M12 2.2v18.5l.6.1.3-1.5c1.5-1.1 4.3-3.9 4.3-8.1C17.2 6.6 12 2.2 12 2.2Z"/></svg>'
   },
   {
     name: 'Power BI',
-    bg: '#18181b',
+    bg: '#18181B',
     pos: [2, 2],
-    svg: '<svg viewBox="0 0 24 24" fill="#F2C811"><rect x="4" y="12" width="3.8" height="8" rx="1"/><rect x="10.1" y="8" width="3.8" height="12" rx="1"/><rect x="16.2" y="4" width="3.8" height="16" rx="1"/></svg>'
+    svg: '<svg viewBox="0 0 24 24"><rect x="13" y="3" width="6.2" height="18" rx="1.5" fill="#E6AD10"/><rect x="8.8" y="7.2" width="6.2" height="13.8" rx="1.5" fill="#F2C811"/><rect x="4.8" y="11.4" width="6.2" height="9.6" rx="1.5" fill="#F9E589"/></svg>'
   },
   {
     name: 'MySQL',
     bg: '#00758F',
     pos: [0, 3],
-    svg: '<svg viewBox="0 0 24 24"><text x="12" y="15" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="7.2" fill="#fff">SQL</text></svg>'
+    svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M19.5 16.5c-1.8-.4-2.8-1.4-3.6-2.9-.9-1.8-1.8-3.9-4.1-5.2-1.8-1-4-.8-5.7.4-.9.7-1.5 1.7-1.6 2.9 0 0 .9-.7 1.9-.6 1.1.1 1.9.9 2.4 1.9.7 1.3 1.4 2.7 2.8 3.6 1.4.9 3.1 1.2 4.7.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M11.8 8.4c.7-1.3 1.8-2.2 3.2-2.4-.5 1-.7 1.9-.5 2.9" stroke="#F29111" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.4" cy="10.4" r=".9" fill="#F29111"/></svg>'
   },
   {
     name: 'GitHub',
@@ -212,7 +212,7 @@ const TOOLKIT_ITEMS = [
     name: 'Vercel',
     bg: '#000000',
     pos: [2, 3],
-    svg: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 4 21 19H3L12 4Z"/></svg>'
+    svg: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 4 21 19.5H3L12 4Z"/></svg>'
   }
 ];
 
