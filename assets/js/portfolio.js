@@ -2475,7 +2475,7 @@ function initComponents() {
   setInterval(updateClock, 1000);
 
   const biData = {
-    all: { kpis: [['84.6%', 'Pass Rate'], ['312', 'Students'], ['+9.2%', 'YoY Gain']], points: [54, 62, 60, 71, 75, 81, 85] },
+    all: { kpis: [['84.7%', 'Pass Rate'], ['312', 'Students'], ['+9.2%', 'YoY Gain']], points: [54, 62, 60, 71, 75, 81, 85] },
     stem: { kpis: [['88.1%', 'Pass Rate'], ['164', 'Students'], ['+11.4%', 'YoY Gain']], points: [58, 66, 69, 74, 80, 84, 88] },
     ict: { kpis: [['92.4%', 'Pass Rate'], ['148', 'Students'], ['+13.0%', 'YoY Gain']], points: [65, 70, 74, 79, 85, 90, 92] }
   };
