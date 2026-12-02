@@ -141,6 +141,10 @@ body {
   animation: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) loading-rocket-in;
 }
 
+.loading-rocket[hidden] {
+  display: none;
+}
+
 @keyframes loading-rocket-in {
   0% {
     opacity: 0;
@@ -2504,6 +2508,10 @@ body.glass-active .dock-nav {
   gap: 5px;
 }
 
+.toolkit-story[hidden] {
+  display: none;
+}
+
 .toolkit-story p {
   text-align: center;
   margin: 0;
@@ -2588,6 +2596,25 @@ body.glass-active .dock-nav {
 .toolkit-bar button[aria-pressed="true"] {
   background: #111111;
   color: #ffffff;
+}
+
+/* Group labels for the sorted ("Tidy up") layout: Languages & Frontend / Backend, Data & Databases / Tools & Workflow */
+.toolkit-group-label {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(10px, 2.3cqw, 13px);
+  font-weight: 600;
+  color: #111111;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.3s;
+}
+
+.toolkit-board.is-tidy .toolkit-group-label {
+  opacity: 1;
 }
 
 .about-list {

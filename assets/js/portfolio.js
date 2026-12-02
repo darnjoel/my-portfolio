@@ -299,6 +299,13 @@ const TOOLKIT_ITEMS = [
   }
 ];
 
+// Groups shown in the sorted ("Tidy up") layout, matching the `stack --list` screenshot
+const TOOLKIT_GROUPS = [
+  { title: 'Languages & Frontend', tools: ['JavaScript', 'TypeScript', 'React', 'HTML5', 'CSS3', 'Tailwind', 'Bootstrap', 'Python'] },
+  { title: 'Backend, Data & Databases', tools: ['Node.js', 'PHP', 'Express', 'MySQL', 'MongoDB', 'PostgreSQL', 'Supabase', 'Excel', 'Power BI'] },
+  { title: 'Tools & Workflow', tools: ['Git', 'GitHub', 'VS Code', 'Figma', 'Postman', 'Vercel', 'Netlify', 'Cloudflare'] }
+];
+
 const TOOLKIT_EDGES = [
   { from: 'Figma', to: 'Tailwind', label: 'design' },
   { from: 'Tailwind', to: 'React', label: 'ui' },
@@ -432,7 +439,7 @@ const ABOUT_TABS = {
     html: `
       <section class="toolkit-board" id="toolkitBoard" aria-label="Engineering toolkit">
         <canvas class="toolkit-dots" aria-hidden="true"></canvas>
-        <svg class="toolkit-edges" aria-hidden="true"></svg>
+        <svg class="toolkit-edges" id="toolkitEdges" aria-hidden="true"></svg>
         <p class="toolkit-hint">
           <strong>Engineering Toolkit</strong>
           <span id="toolkitModeHint">Grab one and throw it</span>
@@ -1509,6 +1516,15 @@ function initAboutView() {
       return btn;
     });
 
+    // Group labels shown above each row in the sorted ("Tidy up") layout
+    const groupLabelEls = TOOLKIT_GROUPS.map((g) => {
+      const el = document.createElement('div');
+      el.className = 'toolkit-group-label';
+      el.textContent = g.title;
+      board.appendChild(el);
+      return el;
+    });
+
     edgesSvg.innerHTML = TOOLKIT_EDGES.map((edge) => {
       const w = edge.label.length * 6.1 + 16;
       return `
@@ -1602,12 +1618,19 @@ function initAboutView() {
     const layoutTargets = () => {
       const b = bounds();
       if (mode === 'tidy') {
-        const colW = Math.min((bw - 12) / 5, tileSize * 1.75);
-        const rowH = Math.min((b.b + tileSize - b.t) / 5, tileSize * 1.58);
-        const startY = b.t + (b.b + tileSize - b.t - rowH * 5) / 2;
-        states.forEach((s, i) => {
-          s.hx = bw / 2 + ((i % 5) - 2) * colW - tileSize / 2;
-          s.hy = startY + rowH * (Math.floor(i / 5) + 0.5) - tileSize / 2 - 4;
+        // Three labeled rows: Languages & Frontend / Backend, Data & Databases / Tools & Workflow
+        const availTop = b.t - 6;
+        const block = (bh - 62 - availTop) / TOOLKIT_GROUPS.length;
+        const colW = Math.min((bw - 16) / 9, tileSize * 1.4);
+        TOOLKIT_GROUPS.forEach((g, gi) => {
+          const top = availTop + block * gi;
+          groupLabelEls[gi].style.top = `${top + 2}px`;
+          g.tools.forEach((name, ti) => {
+            const idx = TOOLKIT_ITEMS.findIndex((t) => t.name === name);
+            if (idx < 0) return;
+            states[idx].hx = bw / 2 + (ti - (g.tools.length - 1) / 2) * colW - tileSize / 2;
+            states[idx].hy = top + block / 2 - tileSize / 2 + 10;
+          });
         });
       } else {
         const topY = 48 * Math.max(scale, 0.62);
@@ -1762,7 +1785,7 @@ function initAboutView() {
       tidyBtn?.setAttribute('aria-pressed', String(mode === 'tidy'));
       flowBtn?.setAttribute('aria-pressed', String(mode === 'flow'));
       if (hint) {
-        hint.textContent = mode === 'flow' ? 'How I build & ship' : mode === 'tidy' ? 'Sorted grid' : 'Grab one and throw it';
+        hint.textContent = mode === 'flow' ? 'How I build & ship' : mode === 'tidy' ? 'Sorted by stack' : 'Grab one and throw it';
       }
       if (mode !== 'free') layoutTargets();
       if (mode === 'flow') storyIdx = reduced ? TOOLKIT_STORY.length - 1 : 0;
@@ -1975,7 +1998,8 @@ function initAboutView() {
       s.y = bh / 2 - tileSize / 2 + (Math.floor(i / 4) - 1) * tileSize * 0.6;
     });
     drawDots();
-    scatterAll();
+    // Open already sorted into the three labeled rows (use the Scatter button to throw them around)
+    setMode('tidy');
 
     toolkitCleanup = () => {
       cancelAnimationFrame(rafId);
