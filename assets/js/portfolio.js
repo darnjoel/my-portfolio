@@ -327,6 +327,62 @@ const TOOLKIT_STORY = [
   { text: 'Versioned with Git & GitHub, shipped via Vercel, Netlify & Cloudflare.', tools: ['Git', 'GitHub', 'Vercel', 'Netlify', 'Cloudflare'] }
 ];
 
+const WORK_EXPERIENCE = [
+  {
+    role: 'IT Intern',
+    company: 'ADB',
+    location: 'Ghana',
+    period: 'Nov 2026 - Dec 2026',
+    logo: 'assets/images/adb-logo.png',
+    initials: 'ADB'
+  },
+  {
+    role: 'Software Development Intern',
+    company: 'Gilla Africa',
+    location: 'Ghana',
+    period: 'Aug 2026 - Oct 2026',
+    logo: 'assets/images/gilla-logo.png',
+    initials: 'GA'
+  },
+  {
+    role: 'Software Development Intern',
+    company: 'Ikolilu',
+    location: 'Ghana',
+    period: 'Oct 2024 - Dec 2024',
+    logo: 'assets/images/ikolilu-logo.png',
+    initials: 'IK'
+  },
+  {
+    role: 'Info. Tech Teacher',
+    company: 'Life Shepherd College',
+    location: 'Ghana',
+    period: '2021 - Present',
+    logo: 'assets/images/lsic.jpg',
+    initials: 'LS'
+  }
+];
+
+function buildWorkSheet(jobs) {
+  const rows = jobs.map((job) => `
+    <li class="xp-row">
+      <span class="xp-logo" data-initials="${job.initials}">
+        <img src="${job.logo}" alt="" onerror="this.parentElement.textContent = this.parentElement.dataset.initials" />
+      </span>
+      <div class="xp-text">
+        <strong>${job.role} at ${job.company}</strong>
+        <span>${[job.location, job.period].filter(Boolean).join(', ')}</span>
+      </div>
+    </li>
+  `).join('');
+
+  return `
+    <div class="paper-sheet xp-sheet">
+      <h2 class="xp-title">Work Experience</h2>
+      <ul class="xp-list">${rows}</ul>
+    </div>
+  `;
+}
+
 const ABOUT_TABS = {
   overview: {
     kicker: '01 · Overview',
@@ -365,40 +421,8 @@ const ABOUT_TABS = {
   work: {
     kicker: '02 · Work Experience',
     title: 'Work Experience',
-    preview: 'Gilla Africa, Ikolilu Ghana & Life Shepherd College — shipping web & EdTech platforms.',
-    html: `
-      <div class="paper-sheet">
-        <div>
-          <h2 class="paper-sheet-title paper-sheet-title--center">Work Experience</h2>
-          <div class="paper-edu-list">
-            <div class="paper-edu-item">
-              <div class="paper-edu-head">
-                <strong>Software Development Intern</strong>
-                <span class="paper-edu-period">Aug 2026 – Oct 2026</span>
-              </div>
-              <div class="paper-edu-org">Gilla Africa · EdTech</div>
-              <p class="paper-edu-desc">Supporting mobile deployments and web initiatives for EdTech platforms serving schools across Africa.</p>
-            </div>
-            <div class="paper-edu-item">
-              <div class="paper-edu-head">
-                <strong>Software Development Intern</strong>
-                <span class="paper-edu-period">Oct 2024 – Dec 2024</span>
-              </div>
-              <div class="paper-edu-org">Ikolilu Ghana · EdTech</div>
-              <p class="paper-edu-desc">Front-end &amp; back-end development, QA testing, and parent portal SMS-to-Play-Store mobile deep-linking.</p>
-            </div>
-            <div class="paper-edu-item">
-              <div class="paper-edu-head">
-                <strong>Teaching Staff (ICT)</strong>
-                <span class="paper-edu-period">2021 – Present</span>
-              </div>
-              <div class="paper-edu-org">Life Shepherd College · Ghana</div>
-              <p class="paper-edu-desc">Teaching foundational ICT concepts and practical digital literacy to upper primary students.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    `
+    preview: 'ADB, Gilla Africa, Ikolilu & Life Shepherd College.',
+    html: buildWorkSheet(WORK_EXPERIENCE)
   },
   journey: {
     kicker: '03 · Journey',
@@ -1501,7 +1525,7 @@ function initAboutView() {
     const stepsWrap = document.getElementById('toolkitSteps');
     if (!board || !grid || !edgesSvg || !dotsCanvas) return;
 
-    // Build icon tiles + workflow SVG edges
+    // Build icon-only tiles (no name labels). The name stays in aria-label for screen readers.
     grid.innerHTML = '';
     const tileEls = TOOLKIT_ITEMS.map((item) => {
       const btn = document.createElement('button');
@@ -1510,7 +1534,6 @@ function initAboutView() {
       btn.setAttribute('aria-label', item.name);
       btn.innerHTML = `
         <span class="toolkit-tile-face" style="--tile-bg:${item.bg};">${item.svg}</span>
-        <span class="toolkit-tile-name" aria-hidden="true">${item.name}</span>
       `;
       grid.appendChild(btn);
       return btn;
@@ -1718,7 +1741,7 @@ function initAboutView() {
           const mx = (x1 + x2) / 2;
           d = `M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
         } else {
-          y1 += dy > 0 ? half + 18 * Math.max(scale, 0.75) : -half;
+          y1 += dy > 0 ? half : -half;
           y2 -= Math.sign(dy) * (half + padArrow * 0.6);
           const my = (y1 + y2) / 2;
           d = `M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`;
