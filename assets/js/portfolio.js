@@ -329,20 +329,20 @@ const TOOLKIT_STORY = [
 
 const WORK_EXPERIENCE = [
   {
-    role: 'IT Intern',
-    company: 'ADB',
-    location: 'Ghana',
-    period: 'Nov 2026 - Dec 2026',
-    logo: 'assets/images/adb-logo.png',
-    initials: 'ADB'
-  },
-  {
     role: 'Software Development Intern',
     company: 'Gilla Africa',
     location: 'Ghana',
     period: 'Aug 2026 - Oct 2026',
     logo: 'assets/images/gilla-logo.png',
     initials: 'GA'
+  },
+  {
+    role: 'IT Intern',
+    company: 'ADB',
+    location: 'Ghana',
+    period: 'Nov 2025 - Dec 2025',
+    logo: 'assets/images/adb-logo.png',
+    initials: 'ADB'
   },
   {
     role: 'Software Development Intern',
@@ -421,7 +421,7 @@ const ABOUT_TABS = {
   work: {
     kicker: '02 · Work Experience',
     title: 'Work Experience',
-    preview: 'ADB, Gilla Africa, Ikolilu & Life Shepherd College.',
+    preview: 'Gilla Africa, ADB, Ikolilu & Life Shepherd College.',
     html: buildWorkSheet(WORK_EXPERIENCE)
   },
   journey: {
