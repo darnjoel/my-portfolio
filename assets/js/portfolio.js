@@ -1079,36 +1079,75 @@ function renderWebGrid() {
   });
 }
 
-// Demo videos: silent, looping, and only playing while on screen.
-// The screenshot stays in place until the video file has actually loaded.
+/* --------------------------------------------------------------------------
+   Demo videos: silent, looping, and only playing while on screen.
+
+   Mobile-safe approach:
+   - The <video> is inserted immediately (mobile browsers won't preload media,
+     so waiting for `loadeddata` means the video would never appear).
+   - The screenshot is used as the poster, so there is no blank flash.
+   - Autoplay-friendly attributes (muted + playsinline) are set as real
+     attributes, which iOS Safari requires.
+   - An IntersectionObserver plays it when visible and pauses it when not.
+   - If the file fails to load/decode, the original screenshot is restored.
+   - If autoplay is blocked (e.g. iOS Low Power Mode), the first touch on the
+     page starts every video that is currently on screen.
+   -------------------------------------------------------------------------- */
+const demoVideos = new Set();
+
 function attachDemoVideo(slide, proj) {
   const target = slide.querySelector('.web-shot-frame img, .app-card-device > img, .phone-sim-screen');
-  if (!target) return;
+  if (!target || !proj.video) return;
 
   const video = document.createElement('video');
   video.muted = true;
+  video.defaultMuted = true;
+  video.setAttribute('muted', '');
   video.loop = true;
+  video.setAttribute('loop', '');
   video.playsInline = true;
+  video.setAttribute('playsinline', '');
+  video.setAttribute('webkit-playsinline', '');
+  video.disablePictureInPicture = true;
+  video.setAttribute('disableremoteplayback', '');
   video.preload = 'auto';
+  if (proj.image) video.poster = proj.image;
   video.setAttribute('aria-label', `${proj.name} demo`);
   video.className = target.closest('.app-card-device') ? 'demo-video demo-video--phone' : 'demo-video';
+  video.src = proj.video;
 
-  video.addEventListener('loadeddata', () => {
-    target.replaceWith(video);
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      video.controls = true;
-      video.addEventListener('click', (e) => e.stopPropagation());
-      return;
-    }
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) video.play().catch(() => {});
-      else video.pause();
-    }, { threshold: 0.35 }).observe(video);
+  // If the file can't be loaded or decoded, put the original screenshot back.
+  video.addEventListener('error', () => {
+    if (video.isConnected) video.replaceWith(target);
+    demoVideos.delete(video);
   }, { once: true });
 
-  video.src = proj.video;
+  target.replaceWith(video);
+  demoVideos.add(video);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    video.controls = true;
+    video.addEventListener('click', (e) => e.stopPropagation());
+    return;
+  }
+
+  new IntersectionObserver(([entry]) => {
+    video.dataset.inView = entry.isIntersecting ? '1' : '0';
+    if (entry.isIntersecting) video.play().catch(() => {});
+    else video.pause();
+  }, { threshold: 0.25 }).observe(video);
 }
+
+// Fallback for browsers that block autoplay until the user interacts
+// (e.g. iOS Low Power Mode): the first touch starts any video on screen.
+['touchstart', 'pointerdown', 'click'].forEach((evt) => {
+  window.addEventListener(evt, () => {
+    demoVideos.forEach((v) => {
+      if (v.dataset.inView === '1' && v.paused) v.play().catch(() => {});
+    });
+  }, { passive: true, once: true });
+});
 
 function buildAppCard(proj, mode) {
   const wrapper = document.createElement('div');
