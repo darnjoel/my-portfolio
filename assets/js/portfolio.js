@@ -32,6 +32,7 @@ const MOBILE_PROJECTS = [
     badge: 'IK',
     kind: 'phone',
     image: 'assets/images/facepassx.jpg',
+    video: 'assets/videos/ikolilu-portal.mp4',
     tech: ['Deep-Linking', 'SMS Gateway', 'JavaScript', 'QA Testing'],
     highlights: [
       'One-tap SMS-to-Play-Store routing removing manual app search friction',
@@ -56,6 +57,7 @@ const WEB_PROJECTS = [
     accent: '#2563eb',
     badge: 'RAG',
     image: 'assets/images/adb_rag.png',
+    video: 'assets/videos/adb-rag.mp4',
     tech: ['React', 'Neo4j', 'PostgreSQL', 'Python', 'RAG', 'TailwindCSS'],
     highlights: [
       'Hybrid retrieval uniting Neo4j graph relationships with PostgreSQL structured records',
@@ -74,7 +76,8 @@ const WEB_PROJECTS = [
     githubUrl: 'https://github.com/darnjoel',
     accent: '#0f172a',
     badge: 'MC',
-    image: 'assets/images/visatrack.jpg',
+    image: 'assets/images/motion-home.jpg',
+    video: 'assets/videos/motion-clothing.mp4',
     tech: ['HTML5', 'CSS3', 'JavaScript', 'E-Commerce', 'Netlify'],
     highlights: [
       'Interactive apparel catalog with size/color selection and real-time bag calculations',
@@ -94,6 +97,7 @@ const WEB_PROJECTS = [
     accent: '#059669',
     badge: 'GA',
     image: 'assets/images/edumanage.jpg',
+    video: 'assets/videos/gilla-africa.mp4',
     tech: ['Web Dev', 'EdTech', 'Mobile Deployment', 'TailwindCSS'],
     highlights: [
       'Showcases digital learning modules and school administration workflows',
@@ -113,6 +117,7 @@ const WEB_PROJECTS = [
     accent: '#0284c7',
     badge: 'OM',
     image: 'assets/images/facepassx.jpg',
+    video: 'assets/videos/ordering-system.mp4',
     tech: ['PHP', 'MySQL', 'MongoDB', 'Postman', 'REST APIs'],
     highlights: [
       'Hybrid persistence combining MySQL transactions with MongoDB collections',
@@ -125,7 +130,7 @@ const WEB_PROJECTS = [
 // App Store Previews horizontal carousel (#work-store)
 const STORE_PREVIEWS = [
   { image: 'assets/images/adb_rag.png', title: 'ADB RAG — Knowledge Retrieval' },
-  { image: 'assets/images/visatrack.jpg', title: 'Motion Clothing — Storefront' },
+  { image: 'assets/images/motion-home.jpg', title: 'Motion Clothing — Storefront' },
   { image: 'assets/images/edumanage.jpg', title: 'Gilla Africa & Academic BI' },
   { image: 'assets/images/facepassx.jpg', title: 'Ordering & Portal Systems' }
 ];
@@ -133,7 +138,7 @@ const STORE_PREVIEWS = [
 // Pictures / Design Snaps view (accessible from the Dock)
 const SNAPS = [
   { image: 'assets/images/adb_rag.png', title: 'ADB RAG Architecture' },
-  { image: 'assets/images/visatrack.jpg', title: 'Motion Clothing Storefront' },
+  { image: 'assets/images/motion-home.jpg', title: 'Motion Clothing Storefront' },
   { image: 'assets/images/edumanage.jpg', title: 'Gilla Africa EdTech' },
   { image: 'assets/images/facepassx.jpg', title: 'Ordering & Portal Flow' }
 ];
@@ -1074,6 +1079,37 @@ function renderWebGrid() {
   });
 }
 
+// Demo videos: silent, looping, and only playing while on screen.
+// The screenshot stays in place until the video file has actually loaded.
+function attachDemoVideo(slide, proj) {
+  const target = slide.querySelector('.web-shot-frame img, .app-card-device > img, .phone-sim-screen');
+  if (!target) return;
+
+  const video = document.createElement('video');
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = 'auto';
+  video.setAttribute('aria-label', `${proj.name} demo`);
+  video.className = target.closest('.app-card-device') ? 'demo-video demo-video--phone' : 'demo-video';
+
+  video.addEventListener('loadeddata', () => {
+    target.replaceWith(video);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      video.controls = true;
+      video.addEventListener('click', (e) => e.stopPropagation());
+      return;
+    }
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    }, { threshold: 0.35 }).observe(video);
+  }, { once: true });
+
+  video.src = proj.video;
+}
+
 function buildAppCard(proj, mode) {
   const wrapper = document.createElement('div');
   wrapper.className = 'project-card';
@@ -1129,6 +1165,8 @@ function buildAppCard(proj, mode) {
       </div>
     `;
   }
+
+  if (proj.video) attachDemoVideo(slide1, proj);
 
   const slide2 = document.createElement('div');
   slide2.className = 'app-card-slide';
